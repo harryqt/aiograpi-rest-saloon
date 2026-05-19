@@ -16,7 +16,13 @@ class GetUserReels extends BaseRequest
         protected ?string $username = null,
         protected ?int $amount = null,
         protected ?string $cursor = null,
-    ) {}
+    ) {
+        if ($this->user_id === null && $this->username === null) {
+            throw new \InvalidArgumentException(
+                'Either user_id or username is required.'
+            );
+        }
+    }
 
     public function resolveEndpoint(): string
     {
