@@ -9,7 +9,7 @@ use Harryqt\Aiograpi\Requests\BaseRequest;
 /**
  * Get user profile by user id or username
  */
-class GetUser extends BaseRequest
+class GetUserRequest extends BaseRequest
 {
     public function __construct(
         protected ?string $user_id = null,

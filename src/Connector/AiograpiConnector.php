@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace Harryqt\Aiograpi\Connector;
+
 use Saloon\Http\Connector;
 use Saloon\Http\Request;
 use Saloon\Http\Response;
@@ -13,9 +15,13 @@ class AiograpiConnector extends Connector implements HasPagination
 {
     use AcceptsJson;
 
+    public function __construct(
+        protected string $baseUrl,
+    ) {}
+
     public function resolveBaseUrl(): string
     {
-        return 'http://127.0.0.1:8000';
+        return $this->baseUrl;
     }
 
     public function paginate(Request $request): CursorPaginator

@@ -9,7 +9,7 @@ use Harryqt\Aiograpi\Requests\BaseRequest;
 /**
  * Get a page of user's following
  */
-class GetUserFollowing extends BaseRequest
+class GetUserFollowingRequest extends BaseRequest
 {
     public function __construct(
         protected string $user_id,

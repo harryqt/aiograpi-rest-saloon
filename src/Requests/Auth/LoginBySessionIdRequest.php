@@ -10,18 +10,16 @@ use Saloon\Enums\Method;
 use Saloon\Traits\Body\HasJsonBody;
 
 /**
- * Login by username and password with 2FA
+ * Login by sessionid
  */
-class PostAuthLogin extends BaseRequest implements HasBody
+class LoginBySessionIdRequest extends BaseRequest implements HasBody
 {
     use HasJsonBody;
 
     protected Method $method = Method::POST;
 
     public function __construct(
-        protected string $username,
-        protected string $password,
-        protected ?string $verification_code = null,
+        protected string $sessionid,
         protected ?string $proxy = null,
         protected ?string $locale = null,
         protected ?string $timezone = null,
@@ -29,7 +27,7 @@ class PostAuthLogin extends BaseRequest implements HasBody
 
     public function resolveEndpoint(): string
     {
-        return '/auth/login';
+        return '/auth/login/by/sessionid';
     }
 
     protected function defaultBody(): array

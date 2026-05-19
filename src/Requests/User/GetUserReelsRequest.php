@@ -9,7 +9,7 @@ use Harryqt\Aiograpi\Requests\BaseRequest;
 /**
  * Get a user's Reels page with the next pagination cursor
  */
-class GetUserReels extends BaseRequest
+class GetUserReelsRequest extends BaseRequest
 {
     public function __construct(
         protected ?string $user_id = null,

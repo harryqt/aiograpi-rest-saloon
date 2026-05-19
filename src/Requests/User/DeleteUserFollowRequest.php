@@ -10,7 +10,7 @@ use Saloon\Enums\Method;
 /**
  * Unfollow a user
  */
-class DeleteUserFollow extends BaseRequest
+class DeleteUserFollowRequest extends BaseRequest
 {
     protected Method $method = Method::DELETE;
 
