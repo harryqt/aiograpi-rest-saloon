@@ -11,16 +11,16 @@ use Harryqt\Aiograpi\Requests\BaseRequest;
  */
 class GetUserFollowing extends BaseRequest
 {
+    public function __construct(
+        protected string $user_id,
+        protected ?int $amount = null,
+        protected ?string $cursor = null,
+    ) {}
+
     public function resolveEndpoint(): string
     {
         return '/user/following';
     }
-
-    public function __construct(
-        protected string $userId,
-        protected ?int $amount = null,
-        protected ?string $cursor = null,
-    ) {}
 
     public function defaultQuery(): array
     {
