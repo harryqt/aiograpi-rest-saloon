@@ -1,4 +1,19 @@
 {
+    "name": "harryqt/aiograpi-laravel",
+    "description": "Aiograpi REST wrapper for PHP.",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Harryqt\\Aiograpi\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Harry",
+            "email": "contact@harry.plus"
+        }
+    ],
     "require": {
         "saloonphp/saloon": "^4.0"
     },
