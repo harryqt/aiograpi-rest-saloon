@@ -7,7 +7,6 @@ A PHP SDK and API client integration to interact with the Aiograpi REST API, bui
 - **Saloon PHP v4**: A modern, robust, object-oriented API integration framework.
 - **Pagination**: Built-in support for paginated responses via the official `saloonphp/pagination-plugin`.
 - **Underlying HTTP Client**: Powered by `guzzlehttp/guzzle`.
-- **Code Quality**: Opinionated code formatting ensured by Laravel Pint.
 
 ## Requirements
 

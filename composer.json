@@ -1,6 +1,6 @@
 {
-    "name": "harryqt/aiograpi-laravel",
-    "description": "Aiograpi REST wrapper for PHP.",
+    "name": "harryqt/aiograpi-rest-php",
+    "description": "Aiograpi REST wrapper for PHP",
     "type": "library",
     "license": "MIT",
     "autoload": {
