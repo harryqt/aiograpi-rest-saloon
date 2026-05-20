@@ -11,7 +11,6 @@ class UserData
         protected ?string $username = null,
         protected bool $use_cache = false,
     ) {
-
         if ($this->user_id === null && $this->username === null) {
             throw new \InvalidArgumentException(
                 'Either user_id or username is required.'
