@@ -24,4 +24,19 @@ abstract class BaseRequest extends Request
 
         return $parameters;
     }
+
+    protected function normalize(array|object $data): array
+    {
+        return array_filter(
+            is_object($data)
+                ? get_object_vars($data)
+                : $data,
+            fn ($value) => $value !== null,
+        );
+    }
+
+    protected function dtoBody(object $dto): array
+    {
+        return $this->normalize($dto);
+    }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Harryqt\Aiograpi\Requests\Auth;
 
+use Harryqt\Aiograpi\Data\Auth\LoginData;
 use Harryqt\Aiograpi\Requests\BaseRequest;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
@@ -18,14 +19,7 @@ class LoginRequest extends BaseRequest implements HasBody
 
     protected Method $method = Method::POST;
 
-    public function __construct(
-        protected string $username,
-        protected string $password,
-        protected ?string $verification_code = null,
-        protected ?string $proxy = null,
-        protected ?string $locale = null,
-        protected ?string $timezone = null,
-    ) {}
+    public function __construct(protected LoginData $data) {}
 
     public function resolveEndpoint(): string
     {
@@ -34,6 +28,6 @@ class LoginRequest extends BaseRequest implements HasBody
 
     protected function defaultBody(): array
     {
-        return $this->getConstructorParams();
+        return $this->dtoBody($this->data);
     }
 }

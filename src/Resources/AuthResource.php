@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Harryqt\Aiograpi\Resources;
 
 use Harryqt\Aiograpi\Connector\AiograpiConnector;
+use Harryqt\Aiograpi\Data\Auth\LoginBySessionIdData;
+use Harryqt\Aiograpi\Data\Auth\LoginData;
 use Harryqt\Aiograpi\Requests\Auth\LoginBySessionIdRequest;
 use Harryqt\Aiograpi\Requests\Auth\LoginRequest;
 
@@ -14,25 +16,17 @@ class AuthResource
         protected AiograpiConnector $connector,
     ) {}
 
-    public function login(
-        string $username,
-        string $password,
-    ) {
+    public function login(LoginData $data)
+    {
         return $this->connector
-            ->send(new LoginRequest(
-                $username,
-                $password,
-            ))
+            ->send(new LoginRequest($data))
             ->json();
     }
 
-    public function loginBySessionId(
-        string $sessionId,
-    ) {
+    public function loginBySessionId(LoginBySessionIdData $data)
+    {
         return $this->connector
-            ->send(new LoginBySessionIdRequest(
-                $sessionId,
-            ))
+            ->send(new LoginBySessionIdRequest($data))
             ->json();
     }
 }

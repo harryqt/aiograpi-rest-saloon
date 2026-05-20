@@ -12,9 +12,8 @@ class Aiograpi
 {
     protected AiograpiConnector $connector;
 
-    public function __construct(
-        string $baseUrl,
-    ) {
+    public function __construct(string $baseUrl)
+    {
         $this->connector = new AiograpiConnector($baseUrl);
     }
 
@@ -23,7 +22,7 @@ class Aiograpi
         return new AuthResource($this->connector);
     }
 
-    public function users(): UserResource
+    public function user(): UserResource
     {
         return new UserResource($this->connector);
     }
