@@ -14,7 +14,7 @@ class GetUserRequest extends BaseRequest
     public function __construct(
         protected ?string $user_id = null,
         protected ?string $username = null,
-        protected bool $use_cache = false,
+        protected bool $use_cache = true,
     ) {
         $this->requireOneOf('user_id', 'username');
     }
