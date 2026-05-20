@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Harryqt\Aiograpi\Requests\User;
 
+use Harryqt\Aiograpi\Data\Auth\UserData;
 use Harryqt\Aiograpi\Requests\BaseRequest;
 
 /**
@@ -12,16 +13,8 @@ use Harryqt\Aiograpi\Requests\BaseRequest;
 class GetUserRequest extends BaseRequest
 {
     public function __construct(
-        protected ?string $user_id = null,
-        protected ?string $username = null,
-        protected bool $use_cache = false,
-    ) {
-        if ($this->user_id === null && $this->username === null) {
-            throw new \InvalidArgumentException(
-                'Either user_id or username is required.'
-            );
-        }
-    }
+        protected UserData $data
+    ) {}
 
     public function resolveEndpoint(): string
     {
@@ -30,6 +23,6 @@ class GetUserRequest extends BaseRequest
 
     public function defaultQuery(): array
     {
-        return $this->getConstructorParams();
+        return $this->payload($this->data);
     }
 }

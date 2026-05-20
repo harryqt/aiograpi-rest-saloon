@@ -25,7 +25,7 @@ abstract class BaseRequest extends Request
         return $parameters;
     }
 
-    protected function normalize(array|object $data): array
+    protected function payload(array|object $data): array
     {
         return array_filter(
             is_object($data)
@@ -33,10 +33,5 @@ abstract class BaseRequest extends Request
                 : $data,
             fn ($value) => $value !== null,
         );
-    }
-
-    protected function dtoBody(object $dto): array
-    {
-        return $this->normalize($dto);
     }
 }

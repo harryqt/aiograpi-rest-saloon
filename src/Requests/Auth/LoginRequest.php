@@ -19,7 +19,9 @@ class LoginRequest extends BaseRequest implements HasBody
 
     protected Method $method = Method::POST;
 
-    public function __construct(protected LoginData $data) {}
+    public function __construct(
+        protected LoginData $data
+    ) {}
 
     public function resolveEndpoint(): string
     {
@@ -28,6 +30,6 @@ class LoginRequest extends BaseRequest implements HasBody
 
     protected function defaultBody(): array
     {
-        return $this->dtoBody($this->data);
+        return $this->payload($this->data);
     }
 }

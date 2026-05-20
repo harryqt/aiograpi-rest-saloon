@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Harryqt\Aiograpi\Resources;
 
 use Harryqt\Aiograpi\Connector\AiograpiConnector;
+use Harryqt\Aiograpi\Data\Auth\UserData;
 use Harryqt\Aiograpi\Requests\User\DeleteUserFollowRequest;
 use Harryqt\Aiograpi\Requests\User\GetUserFollowingRequest;
 use Harryqt\Aiograpi\Requests\User\GetUserReelsRequest;
@@ -16,13 +17,10 @@ class UserResource
         protected AiograpiConnector $connector,
     ) {}
 
-    public function get(
-        ?string $userId = null,
-        ?string $username = null,
-    ) {
+    public function get(UserData $data)
+    {
         return $this->connector
-            ->send(new GetUserRequest($userId, $username,
-            ))
+            ->send(new GetUserRequest($data))
             ->json();
     }
 
