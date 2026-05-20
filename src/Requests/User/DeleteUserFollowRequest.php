@@ -15,7 +15,7 @@ class DeleteUserFollowRequest extends BaseRequest
     protected Method $method = Method::DELETE;
 
     public function __construct(
-        protected int $user_id,
+        protected string $user_id,
     ) {}
 
     public function resolveEndpoint(): string

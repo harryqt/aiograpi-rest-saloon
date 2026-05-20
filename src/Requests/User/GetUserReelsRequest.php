@@ -5,11 +5,12 @@ declare(strict_types=1);
 namespace Harryqt\Aiograpi\Requests\User;
 
 use Harryqt\Aiograpi\Requests\BaseRequest;
+use Saloon\PaginationPlugin\Contracts\Paginatable;
 
 /**
  * Get a user's Reels page with the next pagination cursor
  */
-class GetUserReelsRequest extends BaseRequest
+class GetUserReelsRequest extends BaseRequest implements Paginatable
 {
     public function __construct(
         protected ?string $user_id = null,
