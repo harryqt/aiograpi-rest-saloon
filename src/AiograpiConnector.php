@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Harryqt\Aiograpi\Connector;
+namespace Harryqt\Aiograpi;
 
 use Saloon\Http\Connector;
 use Saloon\Http\Request;
@@ -17,6 +17,7 @@ class AiograpiConnector extends Connector implements HasPagination
 
     public function __construct(
         protected string $baseUrl,
+        protected ?string $sessionId = null,
     ) {}
 
     public function resolveBaseUrl(): string
@@ -43,5 +44,15 @@ class AiograpiConnector extends Connector implements HasPagination
                 return $response->json('items');
             }
         };
+    }
+
+    public function setSessionId(string $sessionId): void
+    {
+        $this->sessionId = $sessionId;
+    }
+
+    protected function defaultHeaders(): array
+    {
+        return array_filter(['X-Session-ID' => $this->sessionId]);
     }
 }

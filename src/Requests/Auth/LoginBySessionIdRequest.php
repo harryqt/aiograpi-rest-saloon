@@ -4,23 +4,25 @@ declare(strict_types=1);
 
 namespace Harryqt\Aiograpi\Requests\Auth;
 
-use Harryqt\Aiograpi\Data\Auth\LoginBySessionIdData;
 use Harryqt\Aiograpi\Requests\BaseRequest;
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;
-use Saloon\Traits\Body\HasJsonBody;
+use Saloon\Traits\Body\HasFormBody;
 
 /**
  * Login by sessionid
  */
 class LoginBySessionIdRequest extends BaseRequest implements HasBody
 {
-    use HasJsonBody;
+    use HasFormBody;
 
     protected Method $method = Method::POST;
 
     public function __construct(
-        protected LoginBySessionIdData $data
+        protected string $sessionid,
+        protected ?string $proxy = null,
+        protected ?string $locale = null,
+        protected ?string $timezone = null,
     ) {}
 
     public function resolveEndpoint(): string
@@ -30,6 +32,6 @@ class LoginBySessionIdRequest extends BaseRequest implements HasBody
 
     protected function defaultBody(): array
     {
-        return $this->payload($this->data);
+        return $this->getConstructorParams();
     }
 }

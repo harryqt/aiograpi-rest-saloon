@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Harryqt\Aiograpi\Requests\User;
 
-use Harryqt\Aiograpi\Data\Auth\UserData;
 use Harryqt\Aiograpi\Requests\BaseRequest;
 
 /**
@@ -13,8 +12,12 @@ use Harryqt\Aiograpi\Requests\BaseRequest;
 class GetUserRequest extends BaseRequest
 {
     public function __construct(
-        protected UserData $data
-    ) {}
+        protected ?string $user_id = null,
+        protected ?string $username = null,
+        protected bool $use_cache = false,
+    ) {
+        $this->requireOneOf('user_id', 'username');
+    }
 
     public function resolveEndpoint(): string
     {
@@ -23,6 +26,6 @@ class GetUserRequest extends BaseRequest
 
     public function defaultQuery(): array
     {
-        return $this->payload($this->data);
+        return $this->getConstructorParams();
     }
 }
